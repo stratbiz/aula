@@ -26,7 +26,7 @@
 <body>
   <div id="carga">Verificando constancia…</div>
   <iframe id="verificacion" title="Verificar constancia" allow="clipboard-write"
-    onload="document.getElementById('carga').style.display='none'"></iframe>
+    onload="if (this.getAttribute('src')) document.getElementById('carga').style.display='none'"></iframe>
   <script>
     (function () {
       var p = new URLSearchParams(location.search);
