@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Constancia verificada | Aula StratBiz</title>
+  <meta name="description" content="Verifica en línea una constancia del Aula StratBiz: cursos de transformación digital e IA aplicada para emprendedores y MiPymes.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aula StratBiz">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Constancia verificada · Aula StratBiz">
+  <meta property="og:description" content="Cursos de transformación digital e IA aplicada para emprendedores y MiPymes. Folio único, verificable en línea.">
+  <meta property="og:image" content="https://stratbiz.github.io/aula/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Constancia verificada · Aula StratBiz">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #FFFFFF; overflow: hidden; }
+    iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+    #carga { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+             font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #6E6E73; }
+  </style>
+</head>
+<body>
+  <div id="carga">Verificando constancia…</div>
+  <iframe id="verificacion" title="Verificar constancia" allow="clipboard-write"
+    onload="document.getElementById('carga').style.display='none'"></iframe>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var folio = (p.get('folio') || p.get('verificar') || '').slice(0, 40);
+      document.getElementById('verificacion').src =
+        'https://script.google.com/macros/s/AKfycbw2h1Nlv18Jm7SUoKZuA3b7BcDVt-t8mmhIzmAeOpsdQKvBs0OKBvdCfvHV_1sK9mk7Cw/exec?verificar=' +
+        encodeURIComponent(folio);
+    })();
+  </script>
+</body>
+</html>
