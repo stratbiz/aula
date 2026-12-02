@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  html,body{margin:0;width:1100px;height:850px;background:#fff;font-family:Inter,sans-serif;overflow:hidden;color:#1D1D1F}
+  .hoja{position:relative;width:1100px;height:850px;background:
+        radial-gradient(circle at 100% 0%, #EAF2FC 0, transparent 38%),
+        radial-gradient(circle at 100% 100%, #F2F6FB 0, transparent 30%), #fff}
+  .banda{position:absolute;left:0;top:0;bottom:0;width:78px;background:linear-gradient(180deg,#0066CC,#0B2545);overflow:hidden}
+  .banda .patron{position:absolute;inset:-20px;background:url(escudo-blanco.png) 0 0/34px auto repeat;opacity:.09}
+  .banda::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:#0A7BE8}
+  .marco{position:absolute;left:100px;top:22px;right:22px;bottom:22px;border:1px solid #E5E5E7}
+  .c{position:absolute;left:78px;right:0;text-align:center}
+  .logo{top:56px;display:flex;align-items:center;justify-content:center;gap:12px}
+  .logo img{height:46px}
+  .logo div{text-align:left;line-height:1.1}
+  .logo b{display:block;color:#073988;font-weight:800;letter-spacing:.24em;font-size:19px}
+  .logo span{color:#6E6E73;font-size:10.5px;letter-spacing:.06em}
+  .otorga{top:150px;color:#0066CC;font-weight:700;font-size:13px;letter-spacing:.3em}
+  .titulo{top:172px;color:#0B2545;font-weight:800;font-size:54px;letter-spacing:.18em}
+  .a{top:246px;color:#6E6E73;font-size:15px;font-weight:500;letter-spacing:.2em}
+  .nombre{top:282px;color:#0B2545;font-weight:400;font-size:38px;letter-spacing:.04em;text-transform:uppercase}
+  .linea{position:absolute;left:290px;right:212px;top:338px;height:1px;background:#C7D4E3}
+  .texto{top:362px;left:220px;right:142px;color:#3A3A3C;font-size:15.5px;line-height:1.6}
+  .texto b{color:#1D1D1F}
+  .firma{top:462px;height:110px;display:flex;justify-content:center}
+  .firma img{height:110px}
+  .linea-firma{position:absolute;left:465px;right:387px;top:562px;height:1.5px;background:#1D1D1F}
+  .quien{top:572px;font-weight:700;font-size:16px;letter-spacing:.04em;color:#0B2545}
+  .cargo{top:594px;font-size:12.5px;color:#6E6E73}
+  .fecha-l{position:absolute;left:142px;top:690px;width:250px}
+  .fecha-l small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.2em;color:#86868B;margin-bottom:5px}
+  .fecha-l div{font-size:13px;color:#1D1D1F;font-weight:500;min-height:17px}
+  .qr{position:absolute;right:64px;top:640px;width:200px;text-align:center}
+  .qr .caja{width:112px;height:112px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+  .qr .caja img{width:112px;height:112px;image-rendering:pixelated}
+  .qr .cod{margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#0066CC;min-height:14px}
+  .qr small{display:block;font-size:8.5px;font-weight:700;letter-spacing:.16em;color:#86868B;margin-top:3px}
+  .pie{top:800px;left:142px;right:280px;font-size:9px;color:#86868B;line-height:1.5;text-align:left;position:absolute}
+  .vacia .var{visibility:hidden}
+</style></head>
+<body><div class="hoja" id="w">
+  <div class="banda"><div class="patron"></div></div>
+  <div class="marco"></div>
+  <div class="c logo"><img src="escudo-073988.png" alt=""><div><b>STRATBIZ</b><span>Estrategia que transforma, tecnología que impulsa.</span></div></div>
+  <div class="c otorga">OTORGA LA PRESENTE</div>
+  <div class="c titulo">CONSTANCIA</div>
+  <div class="c a">A</div>
+  <div class="c nombre var">Samantha Juárez Márquez</div>
+  <div class="linea"></div>
+  <div class="c texto var">Por haber acreditado el taller <b>«IA aplicada a ventas para MiPymes»</b>, impartido en modalidad en línea del 24 al 28 de noviembre de 2026, con una duración de 8 horas.</div>
+  <div class="c firma"><img src="firma-azul.png" alt=""></div>
+  <div class="linea-firma"></div>
+  <div class="c quien">ERNESTO JUÁREZ</div>
+  <div class="c cargo">Consultor Senior · StratBiz</div>
+  <div class="fecha-l"><small>FECHA DE EMISIÓN</small><div class="var">2 de diciembre de 2026</div></div>
+  <div class="qr"><div class="caja var" id="qr"></div><div class="cod var">SB-IAVTA-2026-7F3C21</div><small>CÓDIGO DE VALIDACIÓN</small></div>
+  <div class="pie">Verifica la autenticidad de este documento escaneando el código QR o ingresando el código de validación en stratbiz.github.io/aula/verificar.html</div>
+</div>
+<script>
+  if (location.hash === '#vacia') document.getElementById('w').classList.add('vacia');
+  var q = qrcode(0, 'M');
+  q.addData('https://stratbiz.github.io/aula/verificar.html?folio=SB-IAVTA-2026-7F3C21');
+  q.make();
+  document.getElementById('qr').innerHTML = q.createImgTag(6, 0);
+</script>
+</body></html>
